@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모임 시간 조율</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="admin-login-link" href="/admin.html">관리자 로그인</a>
+
+  <main class="page">
+    <section class="meeting-start" aria-label="모임 만들기">
+      <div class="setup-layout">
+        <div class="calendar-panel" id="calendarPanel">
+          <label class="meeting-name-field" for="meetingNameInput">
+            <span class="meeting-name-label">모임 이름</span>
+            <input
+              class="meeting-name-input"
+              id="meetingNameInput"
+              type="text"
+              placeholder="예: 주말 스터디"
+              autocomplete="off"
+            >
+          </label>
+
+          <label class="meeting-name-field" for="hostNameInput">
+            <span class="meeting-name-label">내 이름</span>
+            <input
+              class="meeting-name-input"
+              id="hostNameInput"
+              type="text"
+              placeholder="예: 홍길동"
+              autocomplete="off"
+            >
+          </label>
+
+          <button class="create-meeting-button" id="createMeetingButton" type="button">
+            모임 만들기
+          </button>
+
+          <p class="calendar-guide">가능한 날짜를 고르세요</p>
+
+          <div class="calendar-header">
+            <button class="calendar-nav" id="prevMonthButton" type="button" aria-label="이전 달">
+              &lt;
+            </button>
+            <h1 class="calendar-title" id="calendarTitle"></h1>
+            <button class="calendar-nav" id="nextMonthButton" type="button" aria-label="다음 달">
+              &gt;
+            </button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid" aria-label="날짜 선택 달력"></div>
+        </div>
+
+        <aside class="time-panel" aria-label="선택 날짜 시간 설정">
+          <h2 class="time-panel-title">선택한 날짜</h2>
+          <div class="time-list" id="timeList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
