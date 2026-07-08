@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모임 상세</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="meeting-detail" aria-label="모임 상세">
+      <div class="meeting-detail-layout">
+        <div class="detail-panel">
+          <h1 class="meeting-detail-title" id="detailMeetingName"></h1>
+
+          <button class="invite-button" id="inviteButton" type="button">
+            모임 초대하기
+          </button>
+
+          <div class="invite-link-panel" id="inviteLinkPanel" hidden>
+            <label class="invite-link-label" for="inviteLinkInput">초대 링크</label>
+            <input class="invite-link-input" id="inviteLinkInput" type="text" readonly>
+            <a class="invite-link-open" id="inviteLinkOpen" href="#">초대 페이지 열기</a>
+          </div>
+
+          <div class="calendar-header detail-calendar-header">
+            <button class="calendar-nav" id="detailPrevMonthButton" type="button" aria-label="이전 달">
+              &lt;
+            </button>
+            <h2 class="calendar-title" id="detailCalendarTitle"></h2>
+            <button class="calendar-nav" id="detailNextMonthButton" type="button" aria-label="다음 달">
+              &gt;
+            </button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+          </div>
+
+          <div class="calendar-grid" id="detailCalendarGrid" aria-label="가능한 날짜 달력"></div>
+        </div>
+
+        <aside class="participants-panel" aria-label="참가자 목록">
+          <h2 class="participants-title">참가자</h2>
+          <ol class="participants-list" id="participantsList"></ol>
+          <div class="date-time-detail" id="dateTimeDetail" hidden>
+            <h3 class="date-time-title" id="dateTimeTitle"></h3>
+            <ul class="date-time-list" id="dateTimeList"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="meeting-summary-panel" aria-label="모임 추천 요약">
+        <h2 class="meeting-summary-title">모임 추천 요약</h2>
+        <ol class="meeting-summary-list">
+          <li>
+            <span class="meeting-summary-label">가장 가까운 가능 날짜</span>
+            <strong class="meeting-summary-value" id="nearestAvailableSummary">-</strong>
+          </li>
+          <li>
+            <span class="meeting-summary-label">시간이 가장 많이 겹치는 날짜</span>
+            <strong class="meeting-summary-value" id="mostTimeOverlapSummary">-</strong>
+          </li>
+          <li>
+            <span class="meeting-summary-label">날짜가 가장 많이 겹치는 날짜</span>
+            <strong class="meeting-summary-value" id="mostDateOverlapSummary">-</strong>
+          </li>
+        </ol>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/meeting.js"></script>
+</body>
+</html>

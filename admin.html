@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 로그인</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="admin-back-link" href="/index.html" aria-label="모임 생성 페이지로 돌아가기">
+    &lt;
+  </a>
+
+  <main class="page">
+    <section class="admin-page" aria-label="관리자 로그인">
+      <div class="admin-panel" id="adminLoginPanel">
+        <h1 class="admin-title">관리자 로그인</h1>
+
+        <label class="meeting-name-field" for="adminIdInput">
+          <span class="meeting-name-label">ID</span>
+          <input
+            class="meeting-name-input"
+            id="adminIdInput"
+            type="text"
+            autocomplete="username"
+          >
+        </label>
+
+        <label class="meeting-name-field" for="adminPasswordInput">
+          <span class="meeting-name-label">PASSWORD</span>
+          <input
+            class="meeting-name-input"
+            id="adminPasswordInput"
+            type="password"
+            autocomplete="current-password"
+          >
+        </label>
+
+        <button class="admin-login-button" id="adminLoginButton" type="button">
+          로그인
+        </button>
+
+        <p class="form-message" id="adminLoginMessage" role="status"></p>
+      </div>
+
+      <div class="admin-panel admin-dashboard" id="adminDashboard" hidden>
+        <button class="admin-logout-button" id="adminLogoutButton" type="button">
+          로그아웃
+        </button>
+
+        <h1 class="admin-title">모임 관리</h1>
+        <p class="admin-dashboard-subtitle">현재 생성된 모임을 확인하고 필요 없는 방을 삭제할 수 있습니다.</p>
+        <div class="admin-meeting-list" id="adminMeetingList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모임 참가</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="join-page" aria-label="모임 참가">
+      <div class="setup-layout">
+        <div class="join-panel">
+          <label class="meeting-name-field" for="participantNameInput">
+            <span class="meeting-name-label">내 이름</span>
+            <input
+              class="meeting-name-input"
+              id="participantNameInput"
+              type="text"
+              placeholder="예: 김민수"
+              autocomplete="off"
+            >
+          </label>
+
+        <button class="join-button" id="joinMeetingButton" type="button">
+          모임 참가하기
+        </button>
+
+        <p class="form-message" id="joinMessage" role="status"></p>
+
+        <p class="calendar-guide">가능한 날짜를 고르세요</p>
+
+          <div class="calendar-header">
+            <button class="calendar-nav" id="joinPrevMonthButton" type="button" aria-label="이전 달">
+              &lt;
+            </button>
+            <h1 class="calendar-title" id="joinCalendarTitle"></h1>
+            <button class="calendar-nav" id="joinNextMonthButton" type="button" aria-label="다음 달">
+              &gt;
+            </button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+          </div>
+
+          <div class="calendar-grid" id="joinCalendarGrid" aria-label="참가 가능 날짜 선택 달력"></div>
+        </div>
+
+        <aside class="time-panel" aria-label="선택 날짜 시간 설정">
+          <h2 class="time-panel-title">선택한 날짜</h2>
+          <div class="time-list" id="joinTimeList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/join.js"></script>
+</body>
+</html>
